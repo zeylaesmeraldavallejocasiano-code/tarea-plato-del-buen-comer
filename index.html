@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Plato del Buen Comer Inteligente</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background: linear-gradient(135deg,#56ab2f,#a8e063);
+    text-align:center;
+}
+
+h1{
+    color:white;
+    padding:20px;
+}
+
+.container{
+    background:white;
+    margin:20px auto;
+    padding:20px;
+    width:90%;
+    max-width:1000px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+.plato{
+    width:300px;
+    height:300px;
+    margin:20px auto;
+    border-radius:50%;
+    background:conic-gradient(
+        #2ecc71 0% 50%,
+        #f1c40f 50% 75%,
+        #e74c3c 75% 100%
+    );
+    transition:0.5s;
+}
+
+select,input{
+    padding:8px;
+    margin:5px;
+    border-radius:10px;
+}
+
+button{
+    padding:10px 15px;
+    margin:5px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:bold;
+    background:#3498db;
+    color:white;
+}
+
+.info{
+    margin-top:20px;
+    padding:15px;
+    background:#f9f9f9;
+    border-radius:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🥗 ARMA TU PLATO DEL BUEN COMER INTELIGENTE</h1>
+
+<div class="container">
+
+<h2>Datos personales</h2>
+
+<input type="number" id="edad" placeholder="Edad">
+<input type="number" id="peso" placeholder="Peso (kg)" step="0.1">
+<input type="number" id="altura" placeholder="Altura (m)" step="0.01">
+
+<h3>Selecciona tu actividad física:</h3>
+
+<select id="deporte">
+<option value="ninguno">No hago deporte</option>
+<option value="futbol">Fútbol</option>
+<option value="basquet">Básquetbol</option>
+<option value="natacion">Natación</option>
+<option value="gym">Gimnasio</option>
+<option value="correr">Correr</option>
+<option value="ciclismo">Ciclismo</option>
+</select>
+
+<br><br>
+
+<button onclick="evaluar()">Evaluar y Ajustar Plato</button>
+
+<div class="plato" id="plato"></div>
+
+<div class="info" id="resultado">
+Ingresa tus datos y selecciona tu actividad.
+</div>
+
+<hr>
+
+<h3>🎓 Reflexión Final</h3>
+<p>
+¿Cómo se ve tu alimentación actual comparada con este resultado?<br>
+¿Qué podrías mejorar para tener un plato equilibrado?
+</p>
+
+</div>
+
+<script>
+
+function cambiar(v,c,p){
+document.getElementById("plato").style.background =
+`conic-gradient(
+#2ecc71 0% ${v}%,
+#f1c40f ${v}% ${v+c}%,
+#e74c3c ${v+c}% 100%)`;
+}
+
+function evaluar(){
+
+let edad = parseInt(document.getElementById("edad").value);
+let peso = parseFloat(document.getElementById("peso").value);
+let altura = parseFloat(document.getElementById("altura").value);
+let deporte = document.getElementById("deporte").value;
+
+if(!edad || !peso || !altura){
+document.getElementById("resultado").innerHTML =
+"⚠️ Completa todos los datos.";
+return;
+}
+
+let imc = peso / (altura * altura);
+imc = imc.toFixed(2);
+
+let verduras = 50;
+let cereales = 25;
+let proteinas = 25;
+
+let actividadTexto="Actividad baja.";
+
+if(deporte !== "ninguno"){
+cereales += 10;
+proteinas += 5;
+verduras -= 15;
+actividadTexto="Actividad moderada/alta: se aumenta energía.";
+}
+
+if(edad < 18){
+proteinas += 5;
+actividadTexto += " En crecimiento: más proteína.";
+}
+
+if(imc > 25){
+verduras += 15;
+cereales -= 10;
+proteinas -= 5;
+actividadTexto += " Ajuste por IMC elevado.";
+}
+
+cambiar(verduras,cereales,proteinas);
+
+document.getElementById("resultado").innerHTML =
+`📊 IMC: <strong>${imc}</strong><br>
+🟢 Verduras: ${verduras}%<br>
+🟡 Cereales: ${cereales}%<br>
+🔴 Proteínas: ${proteinas}%<br><br>
+${actividadTexto}<br><br>
+Recuerda beber agua natural y preferir cereales integrales.`;
+
+}
+
+</script>
+
+</body>
+</html>
